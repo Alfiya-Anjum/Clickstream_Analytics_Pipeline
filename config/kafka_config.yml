@@ -1,0 +1,71 @@
+# Kafka Configuration for Clickstream Analytics Pipeline
+
+# Stream Configuration
+stream_type: "kafka"  # Options: kafka, kinesis
+
+# Kafka Cluster Configuration
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic: "clickstream-events"
+  
+  # Security (for production)
+  security_protocol: "PLAINTEXT"  # Options: PLAINTEXT, SASL_SSL, SSL
+  sasl_mechanism: "PLAIN"
+  sasl_username: "${KAFKA_USERNAME}"
+  sasl_password: "${KAFKA_PASSWORD}"
+  
+  # Producer Configuration
+  producer:
+    acks: "all"
+    retries: 3
+    batch_size: 16384
+    linger_ms: 10
+    compression_type: "snappy"
+    
+  # Consumer Configuration  
+  consumer:
+    group_id: "clickstream-processor"
+    auto_offset_reset: "latest"
+    enable_auto_commit: true
+    max_poll_records: 500
+    
+# Event Generation Configuration
+event_generation:
+  events_per_second: 10
+  duration_minutes: 60
+  
+  # Event characteristics
+  new_user_probability: 0.1
+  new_session_probability: 0.2
+  
+  # User behavior patterns
+  user_behaviors:
+    - name: "browser"
+      weight: 0.4
+      description: "Users who browse products without purchasing"
+    - name: "buyer" 
+      weight: 0.3
+      description: "Users who make purchases"
+    - name: "returning"
+      weight: 0.2
+      description: "Returning users"
+    - name: "mobile_user"
+      weight: 0.1
+      description: "Mobile-first users"
+
+# Schema Registry (if using Confluent)
+schema_registry:
+  url: "${SCHEMA_REGISTRY_URL}"
+  username: "${SCHEMA_REGISTRY_USER}"
+  password: "${SCHEMA_REGISTRY_PASSWORD}"
+
+# Monitoring and Health Checks
+monitoring:
+  health_check_topic: "health-check"
+  metrics_topic: "pipeline-metrics"
+  
+  # Performance settings
+  performance:
+    max_lag_seconds: 60
+    batch_timeout_ms: 1000
+    max_records_per_batch: 1000

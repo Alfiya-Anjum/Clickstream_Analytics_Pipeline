@@ -1,0 +1,70 @@
+# AWS Service Configuration for Clickstream Analytics Pipeline
+
+# AWS Credentials (use environment variables or IAM roles in production)
+aws:
+  region: "us-east-1"
+  access_key_id: "${AWS_ACCESS_KEY_ID}"
+  secret_access_key: "${AWS_SECRET_ACCESS_KEY}"
+
+# S3 Configuration
+s3:
+  bucket: "clickstream-analytics-bucket-prod"
+  raw_prefix: "raw-events"
+  processed_prefix: "processed-events"
+  aggregates_prefix: "aggregates"
+  
+  # Data retention
+  raw_retention_days: 90
+  processed_retention_days: 365
+
+# Redshift Configuration
+redshift:
+  cluster_identifier: "clickstream-cluster"
+  database: "clickstream_db"
+  schema: "public"
+  host: "${REDSHIFT_HOST}"
+  port: 5439
+  jdbc_url: "jdbc:redshift://${REDSHIFT_HOST}:5439/clickstream_db"
+  user: "${REDSHIFT_USER}"
+  password: "${REDSHIFT_PASSWORD}"
+  
+  # Table configurations
+  tables:
+    raw_events: "clickstream_raw"
+    aggregates: "clickstream_aggregates"
+    active_users: "active_users_metrics"
+    top_pages: "top_pages_analytics"
+
+# Kinesis Configuration (alternative to Kafka)
+kinesis:
+  stream_name: "clickstream-events"
+  shard_count: 2
+  region: "us-east-1"
+
+# EMR Configuration (if running Spark on EMR)
+emr:
+  cluster_name: "clickstream-processing-cluster"
+  instance_type: "m5.xlarge"
+  instance_count: 3
+  release_label: "emr-6.11.0"
+  
+# Monitoring and Alerting
+monitoring:
+  cloudwatch_log_group: "/aws/clickstream-analytics"
+  alert_sns_topic: "clickstream-alerts"
+  
+  # Metrics thresholds
+  metrics:
+    max_processing_lag_seconds: 300
+    max_error_rate_percent: 5
+    min_events_per_minute: 100
+
+# Security and Access Control
+security:
+  iam_role: "ClickstreamAnalyticsRole"
+  vpc_id: "${VPC_ID}"
+  subnet_ids: ["${SUBNET_1}", "${SUBNET_2}"]
+  
+  # Encryption
+  s3_encryption: "AES256"
+  redshift_encryption: true

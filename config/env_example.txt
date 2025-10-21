@@ -1,0 +1,42 @@
+# Environment Variables Template for Clickstream Analytics Pipeline
+# Copy this file to .env and fill in your actual values
+
+# AWS Configuration
+AWS_ACCESS_KEY_ID=your_aws_access_key_here
+AWS_SECRET_ACCESS_KEY=your_aws_secret_key_here
+AWS_DEFAULT_REGION=us-east-1
+
+# Redshift Configuration
+REDSHIFT_HOST=your-redshift-cluster.region.redshift.amazonaws.com
+REDSHIFT_USER=your_redshift_username
+REDSHIFT_PASSWORD=your_redshift_password
+REDSHIFT_DB=clickstream_db
+
+# Kafka Configuration (if using Kafka)
+KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+KAFKA_USERNAME=kafka_username
+KAFKA_PASSWORD=kafka_password
+
+# Schema Registry (if using Confluent)
+SCHEMA_REGISTRY_URL=http://localhost:8081
+SCHEMA_REGISTRY_USER=schema_registry_user
+SCHEMA_REGISTRY_PASSWORD=schema_registry_password
+
+# Airflow Configuration
+AIRFLOW_HOME=/opt/airflow
+AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@localhost:5432/airflow
+AIRFLOW__CORE__EXECUTOR=LocalExecutor
+
+# AWS VPC Configuration (for EMR/EC2)
+VPC_ID=vpc-xxxxxxxxx
+SUBNET_1=subnet-xxxxxxxxx
+SUBNET_2=subnet-yyyyyyyyy
+
+# Monitoring and Alerting
+SNS_TOPIC_ARN=arn:aws:sns:us-east-1:123456789012:clickstream-alerts
+CLOUDWATCH_LOG_GROUP=/aws/clickstream-analytics
+
+# Optional: Local development overrides
+SPARK_MASTER=local[*]
+KAFKA_HOST=localhost
+REDIS_HOST=localhost
